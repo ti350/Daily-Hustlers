@@ -1,0 +1,60 @@
+{% extends 'master.html' %} 
+{% block title %}
+<title>Form</title>
+{% endblock %}  
+
+
+
+        <!-- /. NAV SIDE  -->
+        {% block content %}
+        
+        {% if messages %}
+    {% for message in messages %}
+     <script>alert('{{ message }}')</script>
+    {% endfor %}
+{% endif %}
+<div id="page-wrapper" >
+    <div id="page-inner">
+        <div class="row">
+            <div class="col-md-12">
+             <h2>Edit University</h2>   
+                <h5></h5>
+               
+            </div>
+        </div>
+         <!-- /. ROW  -->
+         <hr />
+       <div class="row">
+        <div class="col-md-12">
+            <!-- Form Elements -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h3></h3>
+                            <form role="form" method="POST" action="/universityedit/{{university.id}}" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div class="form-group">
+                                    <label>Enter Unversity Name</label>
+                                    <input class="form-control" name="university" placeholder="Please Enter University" required value="{{university.univname}}"/>
+                                </div>
+                               <div class="form-group">
+                                    <label>Enter Address</label>
+                                    <input class="form-control" name="address" placeholder="Please Enter Address" required value="{{university.address}}"/>
+                               </div>
+                                
+                                <input type="submit" class="btn btn-default" value="Add" name="abc">
+
+                            </form>
+                        </tbody>
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+        <!--End Advanced Tables -->
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'studentmaster.html' %}
+{% block title %}
+<title>Show Company Profile</title>
+{% endblock %}
+<!-- /. NAV SIDE  -->
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+     <script>alert ('{{ message }}' )</script>
+    {% endfor %}
+{% endif %}
+<div id="page-wrapper">
+    <div id="page-inner">
+        <div class="row">
+            <div class="col-md-12">
+             <h2>Show Company Profile Page</h2>   
+                <h5></h5>  
+            </div>
+        </div>
+        <!-- /. ROW  -->
+        <hr />
+        <div class="row">
+         <div class="col-md-12">
+             <!-- Form Elements -->
+             <div class="panel panel-default">
+                 
+                 <div class="panel-body">
+                     <div class="row">
+                         <div class="col-md-12">
+                             
+                             <form role="form" method="POST" action="/showcompanyprofile/" enctype="multipart/form-data">
+                                 {% csrf_token %}
+                                 <div class="form-group">
+                                     <label>Name</label>
+                                     <input class="form-control" name="name" value="{{company.cname}}" readonly />
+                                 </div>
+                                 <div class="form-group">
+                                    <label>Address</label>
+                                    <input class="form-control" name="address" value="{{company.address}}" readonly />
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input class="form-control" name="website" value="{{company.phno}}" readonly />
+                                </div>
+                                <div class="form-group">
+                                    <label>Main Office</label>
+                                    <input class="form-control" name="office" value="{{company.address}}" readonly />
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input class="form-control" name="branch" value="{{company.email}}" readonly />
+                                </div>
+                                {% comment %} <div class="form-group">
+                                    <label>Branch</label>
+                                    <input class="form-control" name="project" value="{{company.approve}}" readonly />
+                                </div> {% endcomment %}
+                                {% comment %} <div class="form-group">
+                                    <label>About Company</label>
+                                    <input class="form-control" name="aboutcompany" value="" readonly />
+                                </div> {% endcomment %}
+                                </form>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                </div>
+            </div>
+            <!--End Advanced Tables -->
+        </div>
+    </div>
+{% endblock %}

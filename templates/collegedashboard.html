@@ -1,0 +1,84 @@
+{% extends 'collegemaster.html' %} 
+{% block title %}
+<title>College Dashboard</title>
+{% endblock %}  
+        <!-- /. NAV SIDE  -->
+        {% block content %}
+        
+        {% if messages %}
+    {% for message in messages %}
+     <script>alert('{{ message }}')</script>
+    {% endfor %}
+{% endif %}
+        <div id="page-wrapper" >
+            <div id="page-inner">
+                <div class="row">
+                    <div class="col-md-12">
+                     <h2>College Dashboard</h2>   
+                        <h5>WELCOME !</h5>
+                    </div>
+                </div>              
+                 <!-- /. ROW  -->
+                  <hr />
+                <div class="row">
+                <div class="col-md-4 col-sm-6 col-xs-6">           
+			<div class="panel panel-back noti-box">
+                <span class="icon-box bg-color-red set-icon">
+                    <i class="fa fa-envelope-o"></i>
+                </span>
+                <div class="text-box" >
+                    <p class="main-text">{{joball}}</p>
+                    <p class="text-muted">All Job</p>
+                </div>
+             </div>
+		     </div>
+                    <div class="col-md-4 col-sm-6 col-xs-6">           
+			<div class="panel panel-back noti-box">
+                <span class="icon-box bg-color-green set-icon">
+                    <i class="fa fa-bars"></i>
+                </span>
+                <div class="text-box" >
+                    <p class="main-text">{{jobap}}</p>
+                    <p class="text-muted">College Application</p>
+                </div>
+             </div>
+		     </div>
+                    <div class="col-md-4 col-sm-6 col-xs-6">           
+			<div class="panel panel-back noti-box">
+                <span class="icon-box bg-color-blue set-icon">
+                    <i class="fa fa-bell-o"></i>
+                </span>
+                <div class="text-box" >
+                    <p class="main-text">{{jobap2}}</p>
+                    <p class="text-muted">Selected Students</p>
+                </div>
+             </div>
+		     </div>
+                    
+			</div>
+                 <!-- /. ROW  -->
+                <hr />                
+                
+                 <!-- /. ROW  -->
+                
+                 <!-- /. ROW  -->
+                
+                 <!-- /. ROW  -->
+                <div class="row">
+                    <div class="col-md-6 col-sm-12 col-xs-12">
+                   
+                    
+                    
+                </div>
+                    
+                </div>     
+                 <!-- /. ROW  -->           
+    </div>
+             <!-- /. PAGE INNER  -->
+            </div>
+         <!-- /. PAGE WRAPPER  -->
+        </div>
+     <!-- /. WRAPPER  -->
+    <!-- SCRIPTS -AT THE BOTOM TO REDUCE THE LOAD TIME-->
+    <!-- JQUERY SCRIPTS -->
+    {% endblock %}

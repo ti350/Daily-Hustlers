@@ -1,0 +1,74 @@
+{% extends 'master.html' %}    
+{% block title %}
+<title>Form</title>
+{% endblock %}  
+
+        <!-- /. NAV SIDE  -->
+        {% block content %}
+        
+        {% if messages %}
+    {% for message in messages %}
+     <script>alert('{{ message }}')</script>
+    {% endfor %}
+{% endif %}
+<div id="page-wrapper" >
+    <div id="page-inner">
+        <div class="row">
+            <div class="col-md-12">
+             <h2>Not Approved College Report</h2>   
+                <h5></h5>
+               
+            </div>
+        </div>
+         <!-- /. ROW  -->
+         <hr />
+      
+<!-- /. ROW  -->
+<div class="row">
+    <div class="col-md-12">
+        <!-- Advanced Tables -->
+        <div class="panel panel-default">
+            
+            <div class="panel-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                       
+                        <thead>
+                            <tr>
+                                <th>College Name</th>
+                                <th>University</th>
+                                <th>CollegeCode</th>
+                                <th>Address</th>
+                                <th>Pincode</th>
+                                <th>Phone Number</th>
+                                <th>Email</th>
+                                <th>State Name</th>
+                                <th>District Name</th>
+                                <th>Password</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in College %}  
+                            <tr class="odd gradeX">
+                                <td>{{i.clgname}}</td>
+                                <td>{{i.uniname}}</td>
+                                <td>{{i.collegecode}}</td>
+                                <td>{{i.address}}</td>
+                                <td>{{i.pincode}}</td>
+                                <td>{{i.phno}}</td>
+                                <td>{{i.email}}</td>
+                                <td>{{i.Stname}}</td>
+                                <td>{{i.diname}}</td>
+                                <td>{{i.password}}</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
